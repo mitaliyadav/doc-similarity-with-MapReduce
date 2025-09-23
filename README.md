@@ -209,3 +209,8 @@ Document2, Document3 Similarity: 0.23
 Document1, Document3 Similarity: 0.13	
 Document1, Document2 Similarity: 0.14	
 ```
+
+Here is a visualization to show the Hadoop Job Performance using 3 datanodes and 1 datanode
+
+<img width="984" height="1838" alt="assignment2_viz" src="https://github.com/user-attachments/assets/cd5b9646-2e17-4f53-8a14-f867d5b63095" />
+
