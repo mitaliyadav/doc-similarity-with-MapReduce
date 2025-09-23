@@ -204,3 +204,8 @@ Document3 Sample text with different words
 ```
 ## Obtained Output: (Place your obtained output here.)
 
+```
+Document2, Document3 Similarity: 0.23	
+Document1, Document3 Similarity: 0.13	
+Document1, Document2 Similarity: 0.14	
+```
