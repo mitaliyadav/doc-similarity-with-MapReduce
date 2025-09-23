@@ -20,7 +20,7 @@ import java.util.Map;
  * It calculates the intersection size for all pairs of documents and, using
  * document sizes from the Distributed Cache, computes the Jaccard Similarity.
  */
-public class DocumentSimilarityReducer extends Reducer<Text, Text, Text, DoubleWritable> {
+public class DocumentSimilarityReducer extends Reducer<Text, Text, Text, Text> {
 
     // A map to hold the size (total unique words) of each document.
     // This will be populated from the Distributed Cache.
@@ -131,9 +131,11 @@ public class DocumentSimilarityReducer extends Reducer<Text, Text, Text, DoubleW
             
             // Calculate Jaccard Similarity.
             double similarity = (double) intersectionSize / unionSize;
+            double roundedsimilarity = Math.round(similarity * 100.0) / 100.0;
 
-            // Emit the final result: (Doc1,Doc2)  SimilarityScore
-            context.write(pair, new DoubleWritable(similarity));
+            String outputKey = String.format("%s, %s Similarity: %.2f", doc1, doc2, roundedsimilarity);
+        
+            context.write(new Text(outputKey), new Text(""));
         }
     }
 }

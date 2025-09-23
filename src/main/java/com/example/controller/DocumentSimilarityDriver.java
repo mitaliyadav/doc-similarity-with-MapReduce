@@ -116,7 +116,7 @@ public class DocumentSimilarityDriver {
         similarityJob.setMapOutputKeyClass(Text.class);
         similarityJob.setMapOutputValueClass(Text.class);
         similarityJob.setOutputKeyClass(Text.class);
-        similarityJob.setOutputValueClass(DoubleWritable.class);
+        similarityJob.setOutputValueClass(Text.class);
         FileInputFormat.addInputPath(similarityJob, inputPath);
         FileOutputFormat.setOutputPath(similarityJob, finalOutputPath);
 
